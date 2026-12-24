@@ -2,6 +2,14 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "whatever-expressive-core"
 
+/*
+ * whatever-expressive, (c) 2026 thawancomt, MIT.
+ * Derived from shadcn M3E, (c) 2026 Crysta1221, MIT
+ * (https://github.com/Crysta1221/shadcn-m3e), with work from matraic/m3e,
+ * lnkiai/m3e-canvas, Aler1x/m3-loading-indicator, shadcn/ui, Compose
+ * Material 3 and Material Web. Licenses and full credits: NOTICE.txt
+ */
+
 const alertVariants = cva(
   "group/alert relative grid w-full gap-1 rounded-lg px-4 py-4 text-left text-body-medium has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2.5 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-5",
   {

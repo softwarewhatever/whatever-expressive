@@ -1,6 +1,8 @@
 // Builds a shadcn-compatible static registry from src/components/expressiveness/*.tsx.
-// Emits public/r/registry.json, public/r/core.json, public/r/license.json, and
-// public/r/<name>.json.
+// Emits:
+//   registry.json      read by `shadcn add softwarewhatever/whatever-expressive/<name>`
+//                      straight from GitHub. Commit it.
+//   public/r/*.json    the same items with file contents, for static hosting.
 //
 // Usage:
 //   node scripts/build-registry.mjs
@@ -8,7 +10,6 @@
 //   REGISTRY_BASE_URL=https://example.com/r node scripts/build-registry.mjs
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
-import ts from 'typescript'
 
 const args = process.argv.slice(2)
 const baseUrlIdx = args.indexOf('--base-url')
@@ -22,6 +23,7 @@ const SRC_DIR = 'src/components/expressiveness'
 // Where files land in a consumer project; kept apart from shadcn's own components/ui.
 const INSTALL_DIR = 'components/expressiveness'
 const OUT_DIR = 'public/r'
+const GITHUB_REPO = 'softwarewhatever/whatever-expressive'
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
 const allDeps = { ...pkg.dependencies, ...pkg.devDependencies }
 
@@ -37,34 +39,10 @@ const formatRegistryDep = (name) =>
   BASE_URL ? `${BASE_URL}/${name}.json` : `@whatever-expressive/${name}`
 
 // `shadcn add` copies only what an item lists, so every component carries a
-// credit header and pulls in the full license texts.
+// credit comment and pulls in the license texts. The comment sits after the
+// imports: `shadcn add` drops comments above the first statement of a file.
 const LICENSE_ITEM = 'license'
-const HEADER = `/*
- * whatever-expressive, (c) 2026 thawancomt, MIT.
- * Derived from shadcn M3E, (c) 2026 Crysta1221, MIT
- * (https://github.com/Crysta1221/shadcn-m3e), with work from matraic/m3e,
- * lnkiai/m3e-canvas, Aler1x/m3-loading-indicator, shadcn/ui, Compose
- * Material 3 and Material Web. Licenses and full credits: ./LICENSE.txt
- */
-`
-
-/**
- * Puts the header after the imports: `shadcn add` drops comments above the
- * first statement of a file.
- */
-const withHeader = (file, content) => {
-  const source = ts.createSourceFile(file, content, ts.ScriptTarget.Latest)
-  const body = source.statements.find(
-    (node) =>
-      !ts.isImportDeclaration(node) &&
-      !(ts.isExpressionStatement(node) && ts.isStringLiteral(node.expression)),
-  )
-  if (!body || body === source.statements[0]) {
-    throw new Error(`${file}: no import to place the credit header after`)
-  }
-  const at = body.getFullStart()
-  return `${content.slice(0, at)}\n\n${HEADER}\n${content.slice(at).trimStart()}`
-}
+const CREDIT = 'Derived from shadcn M3E, (c) 2026 Crysta1221, MIT'
 
 const files = readdirSync(SRC_DIR)
   .filter((f) => /\.tsx?$/.test(f))
@@ -76,6 +54,8 @@ rmSync(OUT_DIR, { recursive: true, force: true })
 mkdirSync(OUT_DIR, { recursive: true })
 
 const items = []
+// The same items for registry.json, with paths and dependencies in this repo
+const githubItems = []
 
 // Base style/core setup item
 const coreItem = {
@@ -98,47 +78,54 @@ items.push({
   description: coreItem.description,
   dependencies: coreItem.dependencies,
 })
-
-const licenseFile = {
-  path: `${INSTALL_DIR}/LICENSE.txt`,
-  type: 'registry:file',
-  target: `${INSTALL_DIR}/LICENSE.txt`,
+{
+  const { $schema: _, ...item } = coreItem
+  githubItems.push(item)
 }
+
 const licenseItem = {
   name: LICENSE_ITEM,
   type: 'registry:item',
   title: 'Whatever Expressive licenses',
   description: 'License and upstream credits. Installed with every component.',
 }
+const licenseFiles = [
+  ['LICENSE', 'LICENSE.txt'],
+  ['NOTICE', 'NOTICE.txt'],
+  ['licenses/Apache-2.0.txt', 'licenses/Apache-2.0.txt'],
+].map(([path, target]) => ({
+  path,
+  type: 'registry:file',
+  target: `${INSTALL_DIR}/${target}`,
+}))
 writeFileSync(
   join(OUT_DIR, `${LICENSE_ITEM}.json`),
   JSON.stringify(
     {
       $schema: 'https://ui.shadcn.com/schema/registry-item.json',
       ...licenseItem,
-      files: [
-        {
-          ...licenseFile,
-          content:
-            ['LICENSE', 'NOTICE', 'licenses/Apache-2.0.txt']
-              .map((f) => readFileSync(f, 'utf8').trim())
-              .join(`\n\n${'='.repeat(78)}\n\n`) + '\n',
-        },
-      ],
+      files: licenseFiles.map((file) => ({
+        ...file,
+        content: readFileSync(file.path, 'utf8'),
+      })),
     },
     null,
     2,
   ) + '\n',
 )
-items.push({ ...licenseItem, files: [licenseFile] })
+items.push({ ...licenseItem, files: licenseFiles })
+githubItems.push({ ...licenseItem, files: licenseFiles })
 
 for (const file of files) {
   const name = basename(file).replace(/\.tsx?$/, '')
   const fullPath = join(SRC_DIR, file)
   const content = readFileSync(fullPath, 'utf8')
+  if (!content.includes(CREDIT)) {
+    throw new Error(`${fullPath}: add the credit comment after the imports (see button.tsx)`)
+  }
 
   const deps = new Set()
-  const registryDeps = new Set([formatRegistryDep(LICENSE_ITEM)])
+  const registryDeps = new Set([LICENSE_ITEM])
 
   for (const m of content.matchAll(/(?:from|import)\s+["']([^"']+)["']/g)) {
     const spec = m[1]
@@ -148,7 +135,7 @@ for (const file of files) {
     if (spec.startsWith('./')) {
       const target = spec.slice(2).replace(/\.tsx?$/, '')
       if (target !== name && componentNames.has(target)) {
-        registryDeps.add(formatRegistryDep(target))
+        registryDeps.add(target)
       }
       continue
     }
@@ -164,13 +151,13 @@ for (const file of files) {
     name,
     type: 'registry:ui',
     dependencies: [...deps].toSorted(),
-    registryDependencies: [...registryDeps].toSorted(),
+    registryDependencies: [...registryDeps].toSorted().map(formatRegistryDep),
     files: [
       {
         path: `${INSTALL_DIR}/${file}`,
         type: 'registry:ui',
         target: `${INSTALL_DIR}/${file}`,
-        content: withHeader(file, content),
+        content,
       },
     ],
   }
@@ -189,16 +176,28 @@ for (const file of files) {
       },
     ],
   })
+  githubItems.push({
+    name,
+    type: 'registry:ui',
+    dependencies: item.dependencies,
+    registryDependencies: [...registryDeps].toSorted().map((dep) => `${GITHUB_REPO}/${dep}`),
+    files: [{ path: fullPath, type: 'registry:ui', target: `${INSTALL_DIR}/${file}` }],
+  })
 }
 
-const registry = {
-  $schema: 'https://ui.shadcn.com/schema/registry.json',
-  name: 'whatever-expressive',
-  items,
+const writeRegistry = (path, registryItems) => {
+  const registry = {
+    $schema: 'https://ui.shadcn.com/schema/registry.json',
+    name: 'whatever-expressive',
+    homepage: `https://github.com/${GITHUB_REPO}`,
+    items: registryItems,
+  }
+  writeFileSync(path, JSON.stringify(registry, null, 2) + '\n')
 }
 
-writeFileSync(join(OUT_DIR, 'registry.json'), JSON.stringify(registry, null, 2) + '\n')
+writeRegistry(join(OUT_DIR, 'registry.json'), items)
+writeRegistry('registry.json', githubItems)
 console.log(
-  `built registry: ${files.length} UI components + core + license -> ${OUT_DIR}/` +
+  `built registry: ${files.length} UI components + core + license -> registry.json, ${OUT_DIR}/` +
     (BASE_URL ? ` (baseUrl: ${BASE_URL})` : ' (namespace: @whatever-expressive/*)'),
 )

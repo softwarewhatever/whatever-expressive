@@ -7,6 +7,14 @@ import { Ripple } from "whatever-expressive-core"
 import { Icon } from "whatever-expressive-core"
 
 /*
+ * whatever-expressive, (c) 2026 thawancomt, MIT.
+ * Derived from shadcn M3E, (c) 2026 Crysta1221, MIT
+ * (https://github.com/Crysta1221/shadcn-m3e), with work from matraic/m3e,
+ * lnkiai/m3e-canvas, Aler1x/m3-loading-indicator, shadcn/ui, Compose
+ * Material 3 and Material Web. Licenses and full credits: NOTICE.txt
+ */
+
+/*
  * M3 time picker (Compose TimePicker / TimeInput tokens): a 28dp-cornered
  * surface-container-high card, elevation 3.
  *   dial   — 256dp surface-container-highest circle; a 48dp primary handle on a

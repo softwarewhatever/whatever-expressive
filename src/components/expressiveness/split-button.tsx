@@ -6,6 +6,14 @@ import { M3Button as Button, type M3ButtonProps as ButtonProps } from "./button"
 import { cn } from "whatever-expressive-core"
 
 /*
+ * whatever-expressive, (c) 2026 thawancomt, MIT.
+ * Derived from shadcn M3E, (c) 2026 Crysta1221, MIT
+ * (https://github.com/Crysta1221/shadcn-m3e), with work from matraic/m3e,
+ * lnkiai/m3e-canvas, Aler1x/m3-loading-indicator, shadcn/ui, Compose
+ * Material 3 and Material Web. Licenses and full credits: NOTICE.txt
+ */
+
+/*
  * M3 Expressive split button (Compose SplitButton* tokens): a leading action
  * and a trailing menu button 2dp apart. Outer corners are full, inner corners
  * extra-small, growing on press; while the menu is open the trailing button

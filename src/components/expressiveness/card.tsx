@@ -4,6 +4,14 @@ import { cn, surfaceClass } from "whatever-expressive-core"
 
 import { Ripple } from "whatever-expressive-core"
 
+/*
+ * whatever-expressive, (c) 2026 thawancomt, MIT.
+ * Derived from shadcn M3E, (c) 2026 Crysta1221, MIT
+ * (https://github.com/Crysta1221/shadcn-m3e), with work from matraic/m3e,
+ * lnkiai/m3e-canvas, Aler1x/m3-loading-indicator, shadcn/ui, Compose
+ * Material 3 and Material Web. Licenses and full credits: NOTICE.txt
+ */
+
 /* M3 cards: filled, elevated and outlined, medium (12dp) corners */
 const cardVariants = cva(
   "group/card relative flex flex-col gap-(--card-spacing) overflow-hidden rounded-md py-(--card-spacing) text-body-medium text-on-surface transition-shape [--card-spacing:--spacing(4)] has-[>img:first-child]:pt-0 data-[size=lg]:[--card-spacing:--spacing(6)] data-[size=sm]:[--card-spacing:--spacing(3)] *:[img:first-child]:rounded-t-md *:[img:last-child]:rounded-b-md",

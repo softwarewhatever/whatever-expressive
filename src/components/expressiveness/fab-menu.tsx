@@ -7,6 +7,14 @@ import { Icon } from "whatever-expressive-core"
 import { Ripple } from "whatever-expressive-core"
 
 /*
+ * whatever-expressive, (c) 2026 thawancomt, MIT.
+ * Derived from shadcn M3E, (c) 2026 Crysta1221, MIT
+ * (https://github.com/Crysta1221/shadcn-m3e), with work from matraic/m3e,
+ * lnkiai/m3e-canvas, Aler1x/m3-loading-indicator, shadcn/ui, Compose
+ * Material 3 and Material Web. Licenses and full credits: NOTICE.txt
+ */
+
+/*
  * M3 Expressive FAB menu (Compose FabMenu tokens): a FAB that opens a stack of
  * up to six pill actions. While open the FAB becomes a 56dp primary circle
  * with a close icon; the items are 56dp tall pills with 24dp side padding,

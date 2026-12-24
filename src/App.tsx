@@ -36,7 +36,7 @@ function App() {
         title="Material 3 Expressive"
       />
       <main
-        className={`mx-auto flex flex-col gap-4 px-4 pt-2 pb-12 sm:px-6 ${hierarchy ? 'max-w-[1600px]' : 'max-w-7xl'}`}
+        className={`mx-auto flex w-full flex-col gap-4 px-4 pt-2 pb-12 sm:px-6 ${hierarchy ? 'max-w-[1600px]' : 'max-w-7xl'}`}
       >
         <div className="w-full max-w-md">
           <Choice

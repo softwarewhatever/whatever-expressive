@@ -25,7 +25,16 @@ Deploy `dist/` to GitHub Pages, Vercel, or Cloudflare Pages.
 
 ## Installing in a Consumer Project
 
-### Option 1 — Namespace in `components.json`
+### Option 1 — From GitHub
+
+No setup in `components.json` needed:
+
+```bash
+pnpm dlx shadcn@latest add softwarewhatever/whatever-expressive/core
+pnpm dlx shadcn@latest add softwarewhatever/whatever-expressive/button
+```
+
+### Option 2 — Namespace in `components.json`
 
 ```json
 {
@@ -40,7 +49,7 @@ npx shadcn add @whatever-expressive/core
 npx shadcn add @whatever-expressive/button @whatever-expressive/card @whatever-expressive/dialog
 ```
 
-### Option 2 — Direct URL
+### Option 3 — Direct URL
 
 ```bash
 npx shadcn add https://your-host.com/r/core.json
@@ -72,7 +81,7 @@ export function Root({ children }: { children: React.ReactNode }) {
 - `pnpm dev` — run the showcase locally.
 - `pnpm build` — type-check and build the showcase (`dist/`).
 - `pnpm lint` — run ESLint with `whatever-expressive-core/eslint`.
-- `pnpm registry:build` — generate `public/r/registry.json`, `public/r/core.json`, `public/r/license.json`, and 72 component JSON files.
+- `pnpm registry:build` — generate `registry.json` (read by shadcn from GitHub; commit it after changing components), `public/r/registry.json`, `public/r/core.json`, `public/r/license.json`, and 72 component JSON files.
 
 ## Credits & License
 
@@ -95,4 +104,4 @@ This project started from **[shadcn M3E](https://github.com/Crysta1221/shadcn-m3
 
 It also depends on Base UI, React, Tailwind CSS, tw-animate-css, class-variance-authority, cn, cmdk, date-fns, Embla Carousel, input-otp, React DayPicker, react-resizable-panels, Recharts, Iconify, and Fontsource.
 
-`whatever-expressive` is released under the [MIT License](./LICENSE). See [NOTICE](./NOTICE) and [licenses/](./licenses) for the full attributions and license texts. Every component installed from the registry carries a credit header and adds `components/expressiveness/LICENSE.txt`; please keep both.
+`whatever-expressive` is released under the [MIT License](./LICENSE). See [NOTICE](./NOTICE) and [licenses/](./licenses) for the full attributions and license texts. Every component installed from the registry carries a credit header and adds `LICENSE.txt`, `NOTICE.txt`, and `licenses/` next to it; please keep them.

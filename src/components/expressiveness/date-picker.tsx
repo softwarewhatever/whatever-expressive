@@ -23,6 +23,14 @@ import { TextField } from "./text-field"
 import { cn } from "whatever-expressive-core"
 
 /*
+ * whatever-expressive, (c) 2026 thawancomt, MIT.
+ * Derived from shadcn M3E, (c) 2026 Crysta1221, MIT
+ * (https://github.com/Crysta1221/shadcn-m3e), with work from matraic/m3e,
+ * lnkiai/m3e-canvas, Aler1x/m3-loading-indicator, shadcn/ui, Compose
+ * Material 3 and Material Web. Licenses and full credits: NOTICE.txt
+ */
+
+/*
  * M3 date pickers (Compose DatePickerModalTokens):
  *   modal   360dp wide, surface-container-high, extra-large corners, level 3.
  *           A 120dp header (128dp for a range) with the title (label large)

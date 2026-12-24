@@ -4,6 +4,14 @@ import { cn } from "whatever-expressive-core"
 import { shapeClipPath, type ShapeName } from "whatever-expressive-core"
 
 /*
+ * whatever-expressive, (c) 2026 thawancomt, MIT.
+ * Derived from shadcn M3E, (c) 2026 Crysta1221, MIT
+ * (https://github.com/Crysta1221/shadcn-m3e), with work from matraic/m3e,
+ * lnkiai/m3e-canvas, Aler1x/m3-loading-indicator, shadcn/ui, Compose
+ * Material 3 and Material Web. Licenses and full credits: NOTICE.txt
+ */
+
+/*
  * Port of m3e-shape: clips its box (and children) to a Material shape-library
  * shape. Every polygon has the same point count, so changing `name` morphs on
  * the slow effects spring. img/video children fill the shape (object-cover).

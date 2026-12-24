@@ -1,0 +1,1377 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "whatever-expressive",
+  "homepage": "https://github.com/softwarewhatever/whatever-expressive",
+  "items": [
+    {
+      "name": "core",
+      "type": "registry:style",
+      "title": "Whatever Expressive Core",
+      "description": "Installs whatever-expressive-core and adds its CSS entrypoint to your stylesheet.",
+      "dependencies": [
+        "whatever-expressive-core"
+      ],
+      "css": {
+        "@import \"whatever-expressive-core/styles.css\";": {}
+      }
+    },
+    {
+      "name": "license",
+      "type": "registry:item",
+      "title": "Whatever Expressive licenses",
+      "description": "License and upstream credits. Installed with every component.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "components/expressiveness/LICENSE.txt"
+        },
+        {
+          "path": "NOTICE",
+          "type": "registry:file",
+          "target": "components/expressiveness/NOTICE.txt"
+        },
+        {
+          "path": "licenses/Apache-2.0.txt",
+          "type": "registry:file",
+          "target": "components/expressiveness/licenses/Apache-2.0.txt"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/accordion.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/alert-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/alert.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "app-bar",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license",
+        "softwarewhatever/whatever-expressive/search"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/app-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/app-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "dependencies": [
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/aspect-ratio.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/aspect-ratio.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/breadcrumb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license",
+        "softwarewhatever/whatever-expressive/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/button-group.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/button-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/button.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "dependencies": [
+        "react-day-picker",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/card.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "dependencies": [
+        "embla-carousel-react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/carousel.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "dependencies": [
+        "recharts",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/chart.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chip",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/chip.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/chip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "circular-progress",
+      "type": "registry:ui",
+      "dependencies": [
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/circular-progress.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/circular-progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/collapsible.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/input-group",
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/combobox.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "dependencies": [
+        "cmdk",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/dialog",
+        "softwarewhatever/whatever-expressive/input-group",
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/command.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/command.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "dependencies": [
+        "react-day-picker",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/calendar",
+        "softwarewhatever/whatever-expressive/dialog",
+        "softwarewhatever/whatever-expressive/license",
+        "softwarewhatever/whatever-expressive/popover",
+        "softwarewhatever/whatever-expressive/scroll-area",
+        "softwarewhatever/whatever-expressive/text-field"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/drawer.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/empty.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/empty.tsx"
+        }
+      ]
+    },
+    {
+      "name": "expressive-carousel",
+      "type": "registry:ui",
+      "dependencies": [
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/expressive-carousel.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/expressive-carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fab-menu",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/fab",
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/fab-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/fab-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fab",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/fab.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/fab.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/label",
+        "softwarewhatever/whatever-expressive/license",
+        "softwarewhatever/whatever-expressive/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/field.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/hover-card.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/hover-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/input",
+        "softwarewhatever/whatever-expressive/license",
+        "softwarewhatever/whatever-expressive/textarea"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/input-group.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/input-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "dependencies": [
+        "input-otp",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/input-otp.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/input-otp.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/input.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license",
+        "softwarewhatever/whatever-expressive/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/item.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/item.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "dependencies": [
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/kbd.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/kbd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "dependencies": [
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/label.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "loading-indicator",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/loading-indicator.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/loading-indicator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/dropdown-menu",
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/menubar.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/menubar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "dependencies": [
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/native-select.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/native-select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/navigation-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "navigation",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/badge",
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/navigation.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/navigation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "dependencies": [
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/pagination.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/progress.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "dependencies": [
+        "react-resizable-panels",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/resizable.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/resizable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/scroll-area.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/scroll-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-field",
+      "type": "registry:ui",
+      "dependencies": [
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/scroll-field.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/scroll-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "type": "registry:ui",
+      "dependencies": [
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/search.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/select.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/separator.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shape",
+      "type": "registry:ui",
+      "dependencies": [
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/shape.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/shape.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/sheet.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "side-sheet",
+      "type": "registry:ui",
+      "dependencies": [
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/license",
+        "softwarewhatever/whatever-expressive/scroll-area"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/side-sheet.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/side-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/input",
+        "softwarewhatever/whatever-expressive/license",
+        "softwarewhatever/whatever-expressive/separator",
+        "softwarewhatever/whatever-expressive/sheet",
+        "softwarewhatever/whatever-expressive/skeleton",
+        "softwarewhatever/whatever-expressive/tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/sidebar.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "dependencies": [
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/slider.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "dependencies": [
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/sonner.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/sonner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "dependencies": [
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/spinner.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-button",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/split-button.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/split-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/switch.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "dependencies": [
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/table.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-field",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/text-field.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/text-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/input",
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/textarea.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "dependencies": [
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/license",
+        "softwarewhatever/whatever-expressive/scroll-field"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/time-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/time-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/toast.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license",
+        "softwarewhatever/whatever-expressive/toggle"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/toggle-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/toolbar.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/toolbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/tooltip.tsx"
+        }
+      ]
+    }
+  ]
+}
