@@ -4,6 +4,7 @@ import { AppBar, useScrolled } from '@/components/expressiveness/app-bar'
 import { Card } from '@/components/expressiveness/card'
 import { AdaptiveDemo } from '@/showcase/adaptive'
 import { Choice } from '@/showcase/choice'
+import { Credits } from '@/showcase/credits'
 import { Demos } from '@/showcase/demos'
 import { HierarchyStressTest } from '@/showcase/hierarchy'
 import { ThemePanel } from '@/showcase/theme-panel'
@@ -54,6 +55,7 @@ function App() {
             <Demos />
           </>
         )}
+        <Credits />
       </main>
     </div>
   )

@@ -72,8 +72,27 @@ export function Root({ children }: { children: React.ReactNode }) {
 - `pnpm dev` — run the showcase locally.
 - `pnpm build` — type-check and build the showcase (`dist/`).
 - `pnpm lint` — run ESLint with `whatever-expressive-core/eslint`.
-- `pnpm registry:build` — generate `public/r/registry.json`, `public/r/core.json`, and 72 component JSON files.
+- `pnpm registry:build` — generate `public/r/registry.json`, `public/r/core.json`, `public/r/license.json`, and 72 component JSON files.
 
 ## Credits & License
 
-MIT License. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE) for upstream attributions (`Crysta1221/shadcn-m3e`, Compose Material 3, Material Web, `@material/material-color-utilities`, `shadcn/ui`, Material Symbols, Google Sans Flex, and JetBrains Mono).
+This project started from **[shadcn M3E](https://github.com/Crysta1221/shadcn-m3e) by [Crysta1221](https://github.com/Crysta1221)**, and builds on the work of:
+
+| Project | Author | License | Used for |
+| --- | --- | --- | --- |
+| [shadcn M3E](https://github.com/Crysta1221/shadcn-m3e) | Crysta1221 | MIT | The library this project started from |
+| [m3e](https://github.com/matraic/m3e) | matraic | MIT | Shape library, press morph, progress, button groups |
+| [M3E Canvas](https://github.com/lnkiai/m3e-canvas) | lnkiai | MIT | Loading indicator shapes and morph model |
+| [m3-loading-indicator](https://github.com/Aler1x/m3-loading-indicator) | Alerix | Apache-2.0 | TypeScript port of the Android loading indicator |
+| [shadcn/ui](https://github.com/shadcn-ui/ui) | shadcn | MIT | Component APIs and utility CSS |
+| [Compose Material 3](https://github.com/androidx/androidx) | The Android Open Source Project | Apache-2.0 | Design tokens, dimensions, and behavior |
+| [Material Components for Android](https://github.com/material-components/material-components-android) | The Android Open Source Project | Apache-2.0 | Original loading indicator |
+| [Material Web](https://github.com/material-components/material-web) | Google | Apache-2.0 | Press ripple |
+| [Material Color Utilities](https://github.com/material-foundation/material-color-utilities) | Google | Apache-2.0 | Dynamic color |
+| [Material Symbols](https://github.com/google/material-design-icons) | Google | Apache-2.0 | Icons |
+| [Google Sans Flex](https://github.com/googlefonts/googlesans-flex) | The Google Sans Flex Project Authors | OFL-1.1 | Typeface |
+| [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) | The JetBrains Mono Project Authors | OFL-1.1 | Monospaced typeface |
+
+It also depends on Base UI, React, Tailwind CSS, tw-animate-css, class-variance-authority, cn, cmdk, date-fns, Embla Carousel, input-otp, React DayPicker, react-resizable-panels, Recharts, Iconify, and Fontsource.
+
+`whatever-expressive` is released under the [MIT License](./LICENSE). See [NOTICE](./NOTICE) and [licenses/](./licenses) for the full attributions and license texts. Every component installed from the registry carries a credit header and adds `components/expressiveness/LICENSE.txt`; please keep both.

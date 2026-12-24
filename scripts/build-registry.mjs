@@ -1,5 +1,6 @@
 // Builds a shadcn-compatible static registry from src/components/expressiveness/*.tsx.
-// Emits public/r/registry.json, public/r/core.json, and public/r/<name>.json.
+// Emits public/r/registry.json, public/r/core.json, public/r/license.json, and
+// public/r/<name>.json.
 //
 // Usage:
 //   node scripts/build-registry.mjs
@@ -7,6 +8,7 @@
 //   REGISTRY_BASE_URL=https://example.com/r node scripts/build-registry.mjs
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
+import ts from 'typescript'
 
 const args = process.argv.slice(2)
 const baseUrlIdx = args.indexOf('--base-url')
@@ -33,6 +35,36 @@ const getPackageName = (spec) => {
 
 const formatRegistryDep = (name) =>
   BASE_URL ? `${BASE_URL}/${name}.json` : `@whatever-expressive/${name}`
+
+// `shadcn add` copies only what an item lists, so every component carries a
+// credit header and pulls in the full license texts.
+const LICENSE_ITEM = 'license'
+const HEADER = `/*
+ * whatever-expressive, (c) 2026 thawancomt, MIT.
+ * Derived from shadcn M3E, (c) 2026 Crysta1221, MIT
+ * (https://github.com/Crysta1221/shadcn-m3e), with work from matraic/m3e,
+ * lnkiai/m3e-canvas, Aler1x/m3-loading-indicator, shadcn/ui, Compose
+ * Material 3 and Material Web. Licenses and full credits: ./LICENSE.txt
+ */
+`
+
+/**
+ * Puts the header after the imports: `shadcn add` drops comments above the
+ * first statement of a file.
+ */
+const withHeader = (file, content) => {
+  const source = ts.createSourceFile(file, content, ts.ScriptTarget.Latest)
+  const body = source.statements.find(
+    (node) =>
+      !ts.isImportDeclaration(node) &&
+      !(ts.isExpressionStatement(node) && ts.isStringLiteral(node.expression)),
+  )
+  if (!body || body === source.statements[0]) {
+    throw new Error(`${file}: no import to place the credit header after`)
+  }
+  const at = body.getFullStart()
+  return `${content.slice(0, at)}\n\n${HEADER}\n${content.slice(at).trimStart()}`
+}
 
 const files = readdirSync(SRC_DIR)
   .filter((f) => /\.tsx?$/.test(f))
@@ -67,13 +99,46 @@ items.push({
   dependencies: coreItem.dependencies,
 })
 
+const licenseFile = {
+  path: `${INSTALL_DIR}/LICENSE.txt`,
+  type: 'registry:file',
+  target: `${INSTALL_DIR}/LICENSE.txt`,
+}
+const licenseItem = {
+  name: LICENSE_ITEM,
+  type: 'registry:item',
+  title: 'Whatever Expressive licenses',
+  description: 'License and upstream credits. Installed with every component.',
+}
+writeFileSync(
+  join(OUT_DIR, `${LICENSE_ITEM}.json`),
+  JSON.stringify(
+    {
+      $schema: 'https://ui.shadcn.com/schema/registry-item.json',
+      ...licenseItem,
+      files: [
+        {
+          ...licenseFile,
+          content:
+            ['LICENSE', 'NOTICE', 'licenses/Apache-2.0.txt']
+              .map((f) => readFileSync(f, 'utf8').trim())
+              .join(`\n\n${'='.repeat(78)}\n\n`) + '\n',
+        },
+      ],
+    },
+    null,
+    2,
+  ) + '\n',
+)
+items.push({ ...licenseItem, files: [licenseFile] })
+
 for (const file of files) {
   const name = basename(file).replace(/\.tsx?$/, '')
   const fullPath = join(SRC_DIR, file)
   const content = readFileSync(fullPath, 'utf8')
 
   const deps = new Set()
-  const registryDeps = new Set()
+  const registryDeps = new Set([formatRegistryDep(LICENSE_ITEM)])
 
   for (const m of content.matchAll(/(?:from|import)\s+["']([^"']+)["']/g)) {
     const spec = m[1]
@@ -105,7 +170,7 @@ for (const file of files) {
         path: `${INSTALL_DIR}/${file}`,
         type: 'registry:ui',
         target: `${INSTALL_DIR}/${file}`,
-        content,
+        content: withHeader(file, content),
       },
     ],
   }
@@ -134,6 +199,6 @@ const registry = {
 
 writeFileSync(join(OUT_DIR, 'registry.json'), JSON.stringify(registry, null, 2) + '\n')
 console.log(
-  `built registry: ${files.length} UI components + core -> ${OUT_DIR}/` +
+  `built registry: ${files.length} UI components + core + license -> ${OUT_DIR}/` +
     (BASE_URL ? ` (baseUrl: ${BASE_URL})` : ' (namespace: @whatever-expressive/*)'),
 )
