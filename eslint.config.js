@@ -4,7 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
-import { createM3eEslintConfig } from 'whatever-expressive-core/eslint'
+import { createExpressivenessEslintConfig } from 'whatever-expressive-core/eslint'
 
 export default defineConfig([
   globalIgnores(['dist', 'public/r']),
@@ -20,7 +20,7 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
-  ...createM3eEslintConfig({
+  ...createExpressivenessEslintConfig({
     appFiles: ['src/**/*.{ts,tsx}'],
     componentFiles: ['src/components/expressiveness/**/*.{ts,tsx}'],
     showcaseFiles: ['src/showcase/**/*.{ts,tsx}'],

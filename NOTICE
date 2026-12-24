@@ -46,7 +46,7 @@ Compose Material 3 (androidx/androidx)
 Material Web (material-components/material-web)
   Copyright Google LLC
   https://github.com/material-components/material-web
-  The press ripple (ripple.tsx, m3e.css) and the linear progress animation.
+  The press ripple (ripple.tsx, expressiveness.css) and the linear progress animation.
   Modified from the original.
 
 material-components-android

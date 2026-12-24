@@ -4,7 +4,7 @@ Open, editable **Material 3 Expressive** UI components (72 pure M3 components) d
 
 ## Architecture
 
-- **`whatever-expressive-core`** (closed, updatable npm package): dynamic color engine, `surfaceTint`, adaptive nested surfaces (`data-surface="auto"`), design tokens (Google Sans Flex & JetBrains Mono), `<M3eProvider>`, `<M3ThemeScope>`, `<Surface>`, `<Icon>`, `<Ripple>`, `cn()`, and ESLint rules.
+- **`whatever-expressive-core`** (closed, updatable npm package): dynamic color engine, `surfaceTint`, adaptive nested surfaces (`data-surface="auto"`), design tokens (Google Sans Flex & JetBrains Mono), `<ExpressivenessProvider>`, `<M3ThemeScope>`, `<Surface>`, `<Icon>`, `<Ripple>`, `cn()`, and ESLint rules.
 - **`whatever-expressive`** (this repo — open UI registry + showcase): 72 pure Material 3 components built on `@base-ui/react` and `whatever-expressive-core`. Every component uses relative sibling imports (`./button`) so it drops cleanly into any consumer project.
 
 ## Building & Hosting the Registry
@@ -62,16 +62,16 @@ Components are installed to `components/expressiveness/`, so they never overwrit
 import { Button } from '@/components/expressiveness/button'
 ```
 
-Then wrap your app in `<M3eProvider>`:
+Then wrap your app in `<ExpressivenessProvider>`:
 
 ```tsx
-import { M3eProvider } from 'whatever-expressive-core'
+import { ExpressivenessProvider } from 'whatever-expressive-core'
 
 export function Root({ children }: { children: React.ReactNode }) {
   return (
-    <M3eProvider primary="#0B57D0" mode="system">
+    <ExpressivenessProvider primary="#0B57D0" mode="system">
       {children}
-    </M3eProvider>
+    </ExpressivenessProvider>
   )
 }
 ```
