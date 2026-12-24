@@ -95,6 +95,8 @@ function SideSheetHeader({
   title,
   onBack,
   onClose,
+  backLabel = "Back",
+  closeLabel = "Close",
   className,
   children,
   ...props
@@ -104,6 +106,9 @@ function SideSheetHeader({
   onBack?: () => void
   /** shows a close button after the title */
   onClose?: () => void
+  /** what screen readers call the two buttons */
+  backLabel?: string
+  closeLabel?: string
 }) {
   return (
     <div
@@ -119,7 +124,7 @@ function SideSheetHeader({
         <Button
           variant="ghost"
           size="icon"
-          aria-label="Back"
+          aria-label={backLabel}
           className="text-on-surface-variant"
           onClick={onBack}
         >
@@ -137,7 +142,7 @@ function SideSheetHeader({
         <Button
           variant="ghost"
           size="icon"
-          aria-label="Close"
+          aria-label={closeLabel}
           className="text-on-surface-variant"
           onClick={onClose}
         >

@@ -80,16 +80,22 @@ function DialogContent({
   children,
   variant = "basic",
   showCloseButton = variant === "basic",
+  closeLabel = "Close",
+  keepMounted,
   ...props
 }: DialogPrimitive.Popup.Props & {
   /** "basic" is the centered card; "fullscreen" fills its container, with a header */
   variant?: DialogVariant
   /** a close button in the corner; a full-screen dialog has its own in the header */
   showCloseButton?: boolean
+  /** what screen readers call the close button */
+  closeLabel?: string
+  /** stay in the page while closed, so what is inside keeps its state */
+  keepMounted?: boolean
 }) {
   const fullscreen = variant === "fullscreen"
   return (
-    <DialogPortal>
+    <DialogPortal keepMounted={keepMounted}>
       {!fullscreen && <DialogOverlay />}
       <DialogPrimitive.Popup
         data-slot="dialog-content"
@@ -117,7 +123,7 @@ function DialogContent({
             }
           >
             <CloseIcon />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{closeLabel}</span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Popup>
@@ -237,11 +243,13 @@ function DialogTopBar({
 function DialogFooter({
   className,
   showCloseButton = false,
+  closeLabel = "Close",
   stacked = false,
   children,
   ...props
 }: React.ComponentProps<"div"> & {
   showCloseButton?: boolean
+  closeLabel?: string
   /** one button above the other, the confirming one on top: for long labels */
   stacked?: boolean
 }) {
@@ -259,7 +267,7 @@ function DialogFooter({
       {children}
       {showCloseButton && (
         <DialogPrimitive.Close render={<Button variant="text" />}>
-          Close
+          {closeLabel}
         </DialogPrimitive.Close>
       )}
     </div>

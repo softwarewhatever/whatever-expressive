@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import type { DateRange, Matcher } from "react-day-picker"
+import type { DateRange, Matcher, Modifiers } from "react-day-picker"
 
 import { M3Button as Button } from "./button"
 import { Calendar } from "./calendar"
@@ -45,18 +45,55 @@ import { cn } from "whatever-expressive-core"
 
 const pad = (n: number) => String(n).padStart(2, "0")
 
-/** mm/dd/yyyy */
-export function formatDateInput(date: Date | undefined) {
-  return date
-    ? `${pad(date.getMonth() + 1)}/${pad(date.getDate())}/${date.getFullYear()}`
-    : ""
+type DateField = "day" | "month" | "year"
+
+const isDateField = (type: string): type is DateField =>
+  type === "day" || type === "month" || type === "year"
+
+/** The order and separator of a typed date in `locale`; mm/dd/yyyy without one */
+function dateLayout(locale = "en-US") {
+  const parts = new Intl.DateTimeFormat(locale, {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    calendar: "gregory",
+  }).formatToParts(new Date(2026, 0, 1))
+  const literals = parts.filter((p) => p.type === "literal")
+  return {
+    order: parts.map((p) => p.type).filter(isDateField),
+    separator: /[./-]/.exec(literals.map((p) => p.value).join(""))?.[0] ?? "/",
+  }
 }
 
-/** mm/dd/yyyy, or null when it is not a real date */
-export function parseDateInput(text: string): Date | null {
-  const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text.trim())
-  if (!m) return null
-  const [month, day, year] = [Number(m[1]), Number(m[2]), Number(m[3])]
+const DATE_HINT = { day: "dd", month: "mm", year: "yyyy" } as const
+
+const dateHint = (locale?: string) => {
+  const { order, separator } = dateLayout(locale)
+  return order.map((field) => DATE_HINT[field]).join(separator)
+}
+
+/** the way `locale` writes it, e.g. dd/mm/yyyy; mm/dd/yyyy without one */
+export function formatDateInput(date: Date | undefined, locale?: string) {
+  if (!date) return ""
+  const { order, separator } = dateLayout(locale)
+  const fields = {
+    day: pad(date.getDate()),
+    month: pad(date.getMonth() + 1),
+    year: String(date.getFullYear()),
+  }
+  return order.map((field) => fields[field]).join(separator)
+}
+
+/** reads what `formatDateInput` writes; null when it is not a real date */
+export function parseDateInput(text: string, locale?: string): Date | null {
+  const typed = text.trim().split(/[./-]/)
+  const { order } = dateLayout(locale)
+  const valid = order.every((field, i) =>
+    (field === "year" ? /^\d{4}$/ : /^\d{1,2}$/).test(typed[i] ?? "")
+  )
+  if (!valid || typed.length !== order.length) return null
+  const read = (field: DateField) => Number(typed[order.indexOf(field)])
+  const [day, month, year] = [read("day"), read("month"), read("year")]
   const date = new Date(year, month - 1, day)
   return date.getFullYear() === year &&
     date.getMonth() === month - 1 &&
@@ -77,15 +114,70 @@ function short(date: Date, locale?: string, weekday = false) {
   }).format(date)
 }
 
+/* ---------- words ---------- */
+
+/** Every word of the pickers, except `title` and the docked field's `label` */
+const DATE_PICKER_LABELS = {
+  cancel: "Cancel",
+  confirm: "OK",
+  date: "Date",
+  startDate: "Start date",
+  endDate: "End date",
+  enterDate: "Enter date",
+  selectDate: "Select date",
+  selectDates: "Select dates",
+  chooseDate: "Choose date",
+  switchToInput: "Switch to text input",
+  switchToCalendar: "Switch to calendar",
+  previousMonth: "Previous month",
+  nextMonth: "Next month",
+  year: "Year",
+  today: "Today",
+  selected: "selected",
+  invalidDate: "Invalid date format.",
+  endBeforeStart: "End date is before the start.",
+}
+export type DatePickerLabels = typeof DATE_PICKER_LABELS
+
+/** The calendar's own words, which `locale` and `labels` decide together */
+function calendarWords(locale: string | undefined, words: DatePickerLabels) {
+  const month = (date: Date) =>
+    date.toLocaleDateString(locale, { month: "long", year: "numeric" })
+  return {
+    formatters: {
+      formatCaption: month,
+      formatWeekdayName: (date: Date) =>
+        date.toLocaleDateString(locale, { weekday: "narrow" }),
+    },
+    labels: {
+      labelDayButton: (date: Date, modifiers: Modifiers) =>
+        [
+          modifiers.today && words.today,
+          date.toLocaleDateString(locale, { dateStyle: "full" }),
+          modifiers.selected && words.selected,
+        ]
+          .filter(Boolean)
+          .join(", "),
+      labelGrid: month,
+      labelWeekday: (date: Date) =>
+        date.toLocaleDateString(locale, { weekday: "long" }),
+      labelPrevious: () => words.previousMonth,
+      labelNext: () => words.nextMonth,
+    },
+  }
+}
+
 /* ---------- pieces ---------- */
 
 function YearList({
+  label,
   selected,
   start,
   end,
   onSelect,
   onCancel,
 }: {
+  label: string
   selected: number
   start: number
   end: number
@@ -108,7 +200,7 @@ function YearList({
         ref={ref}
         role="listbox"
         tabIndex={-1}
-        aria-label="Year"
+        aria-label={label}
         onKeyDown={(event) => {
           if (event.key === "Escape") {
             event.preventDefault()
@@ -185,8 +277,10 @@ type PickerBase = {
   trigger?: React.ReactElement
   /** the small label in the header */
   title?: string
-  /** for month and weekday names (BCP 47, e.g. "ja-JP") */
+  /** for names and the order of a typed date (BCP 47, e.g. "pt-PT") */
   locale?: string
+  /** the picker in another language; what is left out stays in English */
+  labels?: Partial<DatePickerLabels>
   /** dates that can not be picked */
   disabled?: Matcher | Matcher[]
   /** first and last year of the year list */
@@ -211,20 +305,22 @@ export type DatePickerModalProps = PickerBase &
   )
 
 type BodyProps = Required<Pick<PickerBase, "startYear" | "endYear">> &
-  Pick<PickerBase, "title" | "locale" | "disabled" | "defaultView"> & {
+  Pick<PickerBase, "title" | "locale" | "labels" | "disabled" | "defaultView"> & {
     mode: "single" | "range"
     value: Date | DateRange | undefined
     onConfirm: (value: Date | { from: Date; to: Date }) => void
     close: () => void
   }
 
-const invalidDateText = (text: string) => text !== "" && !parseDateInput(text)
+const invalidDateText = (text: string, locale?: string) =>
+  text !== "" && !parseDateInput(text, locale)
 
 function PickerBody({
   mode,
   value,
   title,
   locale,
+  labels,
   disabled,
   startYear,
   endYear,
@@ -233,6 +329,8 @@ function PickerBody({
   close,
 }: BodyProps) {
   const isRange = mode === "range"
+  const words = { ...DATE_PICKER_LABELS, ...labels }
+  const hint = dateHint(locale)
   const [single, setSingle] = React.useState<Date | undefined>(
     !isRange && value instanceof Date ? value : undefined
   )
@@ -258,13 +356,13 @@ function PickerBody({
   const to = isRange ? range?.to : undefined
 
   const headline = isRange
-    ? `${from ? short(from, locale) : "Start date"} – ${to ? short(to, locale) : "End date"}`
+    ? `${from ? short(from, locale) : words.startDate} – ${to ? short(to, locale) : words.endDate}`
     : single
       ? short(single, locale, true)
-      : "Enter date"
+      : words.enterDate
 
   const goInput = () => {
-    setTexts([formatDateInput(from), formatDateInput(to)])
+    setTexts([formatDateInput(from, locale), formatDateInput(to, locale)])
     setYears(false)
     setView("input")
   }
@@ -278,9 +376,9 @@ function PickerBody({
     const next: [string, string] =
       which === 0 ? [text, texts[1]] : [texts[0], text]
     setTexts(next)
-    const a = parseDateInput(next[0])
+    const a = parseDateInput(next[0], locale)
     if (!isRange) return setSingle(a ?? undefined)
-    const b = parseDateInput(next[1])
+    const b = parseDateInput(next[1], locale)
     setRange({ from: a ?? undefined, to: b ?? undefined })
   }
   const backwards = isRange && !!from && !!to && to < from
@@ -292,10 +390,7 @@ function PickerBody({
     disabled,
     className: "w-full px-3 pb-2",
     classNames: { root: "w-full", month_caption: "hidden", nav: "hidden" },
-    formatters: {
-      formatWeekdayName: (d: Date) =>
-        d.toLocaleDateString(locale, { weekday: "narrow" }),
-    },
+    ...calendarWords(locale, words),
   } as const
 
   return (
@@ -307,7 +402,7 @@ function PickerBody({
         )}
       >
         <DialogTitle className="text-label-large text-on-surface-variant">
-          {title ?? (isRange ? "Select dates" : "Select date")}
+          {title ?? (isRange ? words.selectDates : words.selectDate)}
         </DialogTitle>
         <div className="flex items-end justify-between gap-2">
           <p
@@ -324,8 +419,8 @@ function PickerBody({
             className="shrink-0 text-on-surface-variant"
             aria-label={
               view === "calendar"
-                ? "Switch to text input"
-                : "Switch to calendar"
+                ? words.switchToInput
+                : words.switchToCalendar
             }
             onClick={view === "calendar" ? goInput : goCalendar}
           >
@@ -363,7 +458,7 @@ function PickerBody({
                 <Button
                   variant="ghost"
                   size="icon"
-                  aria-label="Previous month"
+                  aria-label={words.previousMonth}
                   className="text-on-surface-variant"
                   onClick={() => setMonth((m) => addMonths(m, -1))}
                 >
@@ -372,7 +467,7 @@ function PickerBody({
                 <Button
                   variant="ghost"
                   size="icon"
-                  aria-label="Next month"
+                  aria-label={words.nextMonth}
                   className="text-on-surface-variant"
                   onClick={() => setMonth((m) => addMonths(m, 1))}
                 >
@@ -383,6 +478,7 @@ function PickerBody({
           </div>
           {years ? (
             <YearList
+              label={words.year}
               selected={month.getFullYear()}
               start={startYear}
               end={endYear}
@@ -416,28 +512,28 @@ function PickerBody({
       ) : (
         <div className="flex flex-col gap-4 px-6 py-6">
           <TextField
-            label={isRange ? "Start date" : "Date"}
-            placeholder="mm/dd/yyyy"
-            supportingText="mm/dd/yyyy"
+            label={isRange ? words.startDate : words.date}
+            placeholder={hint}
+            supportingText={hint}
             inputMode="numeric"
             ref={firstField}
             value={texts[0]}
-            error={invalidDateText(texts[0])}
-            errorText="Invalid date format."
+            error={invalidDateText(texts[0], locale)}
+            errorText={words.invalidDate}
             onChange={(e) => type(0, e.target.value)}
           />
           {isRange && (
             <TextField
-              label="End date"
-              placeholder="mm/dd/yyyy"
-              supportingText="mm/dd/yyyy"
+              label={words.endDate}
+              placeholder={hint}
+              supportingText={hint}
               inputMode="numeric"
               value={texts[1]}
-              error={invalidDateText(texts[1]) || backwards}
+              error={invalidDateText(texts[1], locale) || backwards}
               errorText={
                 backwards
-                  ? "End date is before the start."
-                  : "Invalid date format."
+                  ? words.endBeforeStart
+                  : words.invalidDate
               }
               onChange={(e) => type(1, e.target.value)}
             />
@@ -446,7 +542,9 @@ function PickerBody({
       )}
 
       <div className="flex justify-end gap-2 px-6 pt-2 pb-6">
-        <DialogClose render={<Button variant="text" />}>Cancel</DialogClose>
+        <DialogClose render={<Button variant="text" />}>
+          {words.cancel}
+        </DialogClose>
         <Button
           variant="text"
           disabled={!complete || backwards}
@@ -457,7 +555,7 @@ function PickerBody({
             close()
           }}
         >
-          OK
+          {words.confirm}
         </Button>
       </div>
     </>
@@ -512,6 +610,7 @@ function DatePickerModal(props: DatePickerModalProps) {
           }}
           title={rest.title}
           locale={rest.locale}
+          labels={rest.labels}
           disabled={rest.disabled}
           defaultView={rest.defaultView}
           startYear={startYear}
@@ -531,7 +630,10 @@ export type DatePickerProps = {
   onValueChange?: (date: Date | undefined) => void
   label?: string
   placeholder?: string
+  /** for names and the order of a typed date (BCP 47, e.g. "pt-PT") */
   locale?: string
+  /** the picker in another language; what is left out stays in English */
+  labels?: Partial<DatePickerLabels>
   disabled?: boolean
   /** dates that can not be picked */
   disabledDates?: Matcher | Matcher[]
@@ -546,16 +648,19 @@ function DatePicker({
   value,
   defaultValue,
   onValueChange,
-  label = "Date",
-  placeholder = "mm/dd/yyyy",
+  label,
+  placeholder,
+  locale,
+  labels,
   disabled,
   disabledDates,
   className,
 }: DatePickerProps) {
+  const words = { ...DATE_PICKER_LABELS, ...labels }
   const controlled = value !== undefined
   const [internal, setInternal] = React.useState(defaultValue)
   const date = controlled ? value : internal
-  const [text, setText] = React.useState(formatDateInput(date))
+  const [text, setText] = React.useState(formatDateInput(date, locale))
   const [seen, setSeen] = React.useState(date)
   const [open, setOpen] = React.useState(false)
   const anchor = React.useRef<HTMLDivElement>(null)
@@ -563,7 +668,7 @@ function DatePicker({
   // the date changed from outside: show it
   if (seen?.getTime() !== date?.getTime()) {
     setSeen(date)
-    setText(formatDateInput(date))
+    setText(formatDateInput(date, locale))
   }
 
   const commit = (next: Date | undefined) => {
@@ -575,17 +680,17 @@ function DatePicker({
     <Popover open={open} onOpenChange={setOpen}>
       <div ref={anchor} className={cn("w-64", className)}>
         <TextField
-          label={label}
-          placeholder={placeholder}
+          label={label ?? words.date}
+          placeholder={placeholder ?? dateHint(locale)}
           inputMode="numeric"
           disabled={disabled}
           value={text}
-          error={text !== "" && !parseDateInput(text)}
-          errorText="Invalid date format."
+          error={invalidDateText(text, locale)}
+          errorText={words.invalidDate}
           onChange={(e) => {
             const next = e.target.value
             setText(next)
-            const parsed = parseDateInput(next)
+            const parsed = parseDateInput(next, locale)
             if (parsed) commit(parsed)
             else if (next === "") commit(undefined)
           }}
@@ -595,7 +700,7 @@ function DatePicker({
                 <Button
                   variant="ghost"
                   size="icon"
-                  aria-label="Choose date"
+                  aria-label={words.chooseDate}
                   className="text-on-surface-variant"
                 />
               }
@@ -619,6 +724,7 @@ function DatePicker({
           defaultMonth={date}
           disabled={disabledDates}
           className="p-3"
+          {...(locale || labels ? calendarWords(locale, words) : null)}
           onSelect={(next) => {
             commit(next)
             setOpen(false)

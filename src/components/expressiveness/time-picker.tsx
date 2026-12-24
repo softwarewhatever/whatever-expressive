@@ -75,6 +75,21 @@ function TimeInput({
   )
 }
 
+/** Every word of the picker, except `title` */
+const TIME_PICKER_LABELS = {
+  cancel: "Cancel",
+  confirm: "OK",
+  hour: "Hour",
+  hours: "Hours",
+  minute: "Minute",
+  minutes: "Minutes",
+  period: "AM or PM",
+  switchToInput: "Switch to text input",
+  switchToDial: "Switch to dial",
+  switchToScroll: "Switch to scroll",
+}
+export type TimePickerLabels = typeof TIME_PICKER_LABELS
+
 type TimePickerProps = Omit<
   React.ComponentProps<"div">,
   "onChange" | "defaultValue"
@@ -89,6 +104,8 @@ type TimePickerProps = Omit<
   inline?: boolean
   onModeChange?: (mode: Mode) => void
   title?: string
+  /** the picker in another language; what is left out stays in English */
+  labels?: Partial<TimePickerLabels>
   onCancel?: () => void
   onConfirm?: (value: TimeValue) => void
 }
@@ -103,11 +120,13 @@ function TimePicker({
   inline = false,
   onModeChange,
   title = "Select time",
+  labels: labelsProp,
   onCancel,
   onConfirm,
   className,
   ...props
 }: TimePickerProps) {
+  const text = { ...TIME_PICKER_LABELS, ...labelsProp }
   const [inner, setInner] = React.useState(defaultValue)
   const [innerMode, setInnerMode] = React.useState<Mode>(defaultMode)
   const [field, setField] = React.useState<Field>("hours")
@@ -225,7 +244,11 @@ function TimePicker({
       variant="text"
       size="icon"
       aria-label={
-        mode !== "input" ? "Switch to text input" : `Switch to ${picker}`
+        mode !== "input"
+          ? text.switchToInput
+          : picker === "scroll"
+            ? text.switchToScroll
+            : text.switchToDial
       }
       className="text-on-surface-variant"
       onClick={() => {
@@ -267,7 +290,7 @@ function TimePicker({
         {mode === "scroll" ? (
           <div className="flex items-center">
             <ScrollField
-              label="Hours"
+              label={text.hours}
               min={hour24 ? 0 : 1}
               max={hour24 ? 23 : 12}
               value={shownHours}
@@ -282,7 +305,7 @@ function TimePicker({
               :
             </span>
             <ScrollField
-              label="Minutes"
+              label={text.minutes}
               value={value.minutes}
               onValueChange={(minutes) => commit({ ...value, minutes })}
               loop
@@ -298,7 +321,7 @@ function TimePicker({
                   box("hours"),
                   "state-layer relative overflow-hidden"
                 )}
-                aria-label={`Hours: ${pad(shownHours)}`}
+                aria-label={`${text.hours}: ${pad(shownHours)}`}
                 aria-pressed={field === "hours"}
                 onClick={() => setField("hours")}
               >
@@ -308,7 +331,7 @@ function TimePicker({
             ) : (
               <div className="flex flex-col gap-1">
                 <TimeInput
-                  label="Hour"
+                  label={text.hour}
                   className={cn(box("hours"), "w-24 text-center")}
                   value={shownHours}
                   min={hour24 ? 0 : 1}
@@ -320,7 +343,7 @@ function TimePicker({
                   onChange={setHour}
                 />
                 <span className="text-body-small text-on-surface-variant">
-                  Hour
+                  {text.hour}
                 </span>
               </div>
             )}
@@ -341,7 +364,7 @@ function TimePicker({
                   box("minutes"),
                   "state-layer relative overflow-hidden"
                 )}
-                aria-label={`Minutes: ${pad(value.minutes)}`}
+                aria-label={`${text.minutes}: ${pad(value.minutes)}`}
                 aria-pressed={field === "minutes"}
                 onClick={() => setField("minutes")}
               >
@@ -351,7 +374,7 @@ function TimePicker({
             ) : (
               <div className="flex flex-col gap-1">
                 <TimeInput
-                  label="Minute"
+                  label={text.minute}
                   className={cn(box("minutes"), "w-24 text-center")}
                   value={value.minutes}
                   min={0}
@@ -363,7 +386,7 @@ function TimePicker({
                   onChange={(minutes) => commit({ ...value, minutes })}
                 />
                 <span className="text-body-small text-on-surface-variant">
-                  Minute
+                  {text.minute}
                 </span>
               </div>
             )}
@@ -377,7 +400,7 @@ function TimePicker({
           {!hour24 && (
             <div
               role="radiogroup"
-              aria-label="AM or PM"
+              aria-label={text.period}
               className={cn(
                 "flex w-13 flex-col gap-2",
                 compact
@@ -421,7 +444,7 @@ function TimePicker({
           ref={dial}
           role="slider"
           tabIndex={0}
-          aria-label={field === "hours" ? "Hours" : "Minutes"}
+          aria-label={field === "hours" ? text.hours : text.minutes}
           aria-valuenow={field === "hours" ? shownHours : value.minutes}
           aria-valuemin={field === "hours" ? (hour24 ? 0 : 1) : 0}
           aria-valuemax={field === "hours" ? (hour24 ? 23 : 12) : 59}
@@ -525,10 +548,10 @@ function TimePicker({
           {(onCancel || onConfirm) && (
             <div className="flex gap-2">
               <Button variant="text" onClick={onCancel}>
-                Cancel
+                {text.cancel}
               </Button>
               <Button variant="text" onClick={() => onConfirm?.(value)}>
-                OK
+                {text.confirm}
               </Button>
             </div>
           )}

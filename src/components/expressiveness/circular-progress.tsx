@@ -42,6 +42,10 @@ function circle(g: Geometry, padding = g.amplitude) {
 const sizeToDegrees = (g: Geometry, size: number, padding = g.amplitude) =>
   size * (360 / (2 * Math.PI * circle(g, padding).r))
 
+/* Server and browser disagree on the last digit of some sines, which breaks
+ * hydration. Three decimals are plenty for a path. */
+const round = (n: number) => n.toFixed(3)
+
 const toRad = (deg: number) => ((deg - 90) * Math.PI) / 180
 
 function viewBox(g: Geometry) {
@@ -62,7 +66,7 @@ function arc(g: Geometry, { start = 0, end = 360, gap = 0 } = {}) {
   })
   const a = p(end)
   const b = p(start)
-  return `M ${a.x} ${a.y} A ${c.r} ${c.r} 0 ${end - start <= 180 ? 0 : 1} 0 ${b.x} ${b.y}`
+  return `M ${round(a.x)} ${round(a.y)} A ${c.r} ${c.r} 0 ${end - start <= 180 ? 0 : 1} 0 ${round(b.x)} ${round(b.y)}`
 }
 
 function wavyArc(
@@ -82,7 +86,7 @@ function wavyArc(
   for (let i = 0; i <= steps; i++) {
     const angle = startRad + (i / steps) * total
     const radius = c.r - amplitude * Math.sin(angle * waveCount + phase)
-    d += `${i ? "L" : "M"} ${radius * Math.cos(angle) + c.cx},${radius * Math.sin(angle) + c.cy} `
+    d += `${i ? "L" : "M"} ${round(radius * Math.cos(angle) + c.cx)},${round(radius * Math.sin(angle) + c.cy)} `
   }
   return d
 }

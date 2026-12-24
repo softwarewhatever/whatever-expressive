@@ -21,7 +21,11 @@ const subscribe = (onChange: () => void) => {
 
 function App() {
   const scrolled = useScrolled()
-  const hash = useSyncExternalStore(subscribe, () => window.location.hash)
+  const hash = useSyncExternalStore(
+    subscribe,
+    () => window.location.hash,
+    () => '',
+  )
   const hierarchy = hash === '#hierarchy'
 
   return (

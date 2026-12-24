@@ -98,6 +98,20 @@ export function Root({ children }: { children: React.ReactNode }) {
 }
 ```
 
+### Other languages
+
+The pickers, dialogs and sheets are in English until you pass their words. The pickers take `locale` for names and the order of a typed date, and `labels` for the rest. Dialogs and sheets take `closeLabel`:
+
+```tsx
+<DatePickerModal
+  locale="pt-PT"
+  title="Escolha uma data"
+  labels={{ cancel: 'Cancelar', enterDate: 'Escreva a data' }}
+/>
+<TimePicker hour24 title="Escolha a hora" labels={{ cancel: 'Cancelar' }} />
+<DialogContent closeLabel="Fechar">…</DialogContent>
+```
+
 ## Scripts
 
 - `pnpm dev` — run the showcase locally.
