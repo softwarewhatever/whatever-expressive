@@ -1,6 +1,6 @@
 import { Icon } from "whatever-expressive-core"
 import { useM3Theme } from "whatever-expressive-core"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/m3e/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/expressiveness/select'
 import type { SchemeVariant } from "whatever-expressive-core"
 import { cn } from "whatever-expressive-core"
 

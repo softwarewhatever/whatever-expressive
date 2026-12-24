@@ -1,8 +1,8 @@
-import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/m3e/card"
-import { TextField } from '@/components/m3e/text-field'
-import { Button } from "@/components/m3e/button"
-import { Card } from "@/components/m3e/card"
-import { SearchBar } from "@/components/m3e/search"
+import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/expressiveness/card"
+import { TextField } from '@/components/expressiveness/text-field'
+import { Button } from "@/components/expressiveness/button"
+import { Card } from "@/components/expressiveness/card"
+import { SearchBar } from "@/components/expressiveness/search"
 import { Surface } from "whatever-expressive-core"
 import type { SurfaceRole } from "whatever-expressive-core"
 

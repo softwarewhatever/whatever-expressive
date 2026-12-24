@@ -47,6 +47,12 @@ npx shadcn add https://your-host.com/r/core.json
 npx shadcn add https://your-host.com/r/button.json
 ```
 
+Components are installed to `components/expressiveness/`, so they never overwrite shadcn's own files in `components/ui/`:
+
+```tsx
+import { Button } from '@/components/expressiveness/button'
+```
+
 Then wrap your app in `<M3eProvider>`:
 
 ```tsx

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
-import { M3Button as Button } from "@/components/m3e/button"
-import { M3Card as Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/m3e/card"
+import { M3Button as Button } from "@/components/expressiveness/button"
+import { M3Card as Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/expressiveness/card"
 import { useColorMode } from "whatever-expressive-core"
 import { Icon } from "whatever-expressive-core"
 import {
@@ -10,8 +10,8 @@ import {
   type ContrastSetting,
   type MotionScheme,
 } from "whatever-expressive-core"
-import { Slider } from '@/components/m3e/slider'
-import { toast } from '@/components/m3e/sonner'
+import { Slider } from '@/components/expressiveness/slider'
+import { toast } from '@/components/expressiveness/sonner'
 import { seedPresets, testSeeds } from "./seeds"
 
 import { Choice } from './choice'

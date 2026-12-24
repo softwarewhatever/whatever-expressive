@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { M3Card as Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/m3e/card"
+import { M3Card as Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/expressiveness/card"
 
 export function Demo({
   title,

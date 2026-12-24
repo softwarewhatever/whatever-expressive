@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { M3eProvider } from 'whatever-expressive-core'
 import './index.css'
 import App from './App.tsx'
-import { Toaster } from '@/components/m3e/sonner'
+import { Toaster } from '@/components/expressiveness/sonner'
 import appIcons from './icon-data.app'
 
 createRoot(document.getElementById('root')!).render(

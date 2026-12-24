@@ -22,7 +22,7 @@ export default defineConfig([
   },
   ...createM3eEslintConfig({
     appFiles: ['src/**/*.{ts,tsx}'],
-    componentFiles: ['src/components/m3e/**/*.{ts,tsx}'],
+    componentFiles: ['src/components/expressiveness/**/*.{ts,tsx}'],
     showcaseFiles: ['src/showcase/**/*.{ts,tsx}'],
     ignores: ['src/icon-data.app.ts', 'src/showcase/seeds.ts'],
   }),

@@ -1,14 +1,14 @@
 import type * as React from 'react'
 
-import { M3Button as BaseButton } from "@/components/m3e/button"
-import { CardContent } from "@/components/m3e/card"
+import { M3Button as BaseButton } from "@/components/expressiveness/button"
+import { CardContent } from "@/components/expressiveness/card"
 import { Icon } from "whatever-expressive-core"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/m3e/select'
-import { toast } from '@/components/m3e/sonner'
-import { Switch } from '@/components/m3e/switch'
-import { TextField } from '@/components/m3e/text-field'
-import { Button } from "@/components/m3e/button"
-import { Card } from "@/components/m3e/card"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/expressiveness/select'
+import { toast } from '@/components/expressiveness/sonner'
+import { Switch } from '@/components/expressiveness/switch'
+import { TextField } from '@/components/expressiveness/text-field'
+import { Button } from "@/components/expressiveness/button"
+import { Card } from "@/components/expressiveness/card"
 import { Surface } from "whatever-expressive-core"
 
 import { euro, STAFF, total, type Appointment, type Booking, type Client } from './data'

@@ -5,15 +5,15 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from '@/components/m3e/accordion'
-import { Alert, AlertDescription, AlertTitle } from '@/components/m3e/alert'
-import { Avatar, AvatarFallback } from '@/components/m3e/avatar'
-import { Badge } from '@/components/m3e/badge'
-import { M3Button as Button } from "@/components/m3e/button"
-import { ButtonGroup } from '@/components/m3e/button-group'
-import { Checkbox } from '@/components/m3e/checkbox'
-import { Chip, FilterChip, InputChip } from '@/components/m3e/chip'
-import { CircularProgress } from '@/components/m3e/circular-progress'
+} from '@/components/expressiveness/accordion'
+import { Alert, AlertDescription, AlertTitle } from '@/components/expressiveness/alert'
+import { Avatar, AvatarFallback } from '@/components/expressiveness/avatar'
+import { Badge } from '@/components/expressiveness/badge'
+import { M3Button as Button } from "@/components/expressiveness/button"
+import { ButtonGroup } from '@/components/expressiveness/button-group'
+import { Checkbox } from '@/components/expressiveness/checkbox'
+import { Chip, FilterChip, InputChip } from '@/components/expressiveness/chip'
+import { CircularProgress } from '@/components/expressiveness/circular-progress'
 import {
   Dialog,
   DialogClose,
@@ -23,42 +23,42 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@/components/m3e/dialog'
+} from '@/components/expressiveness/dialog'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/m3e/dropdown-menu'
-import { ExtendedFab, Fab } from '@/components/m3e/fab'
+} from '@/components/expressiveness/dropdown-menu'
+import { ExtendedFab, Fab } from '@/components/expressiveness/fab'
 import {
   FabMenu,
   FabMenuContent,
   FabMenuItem,
   FabMenuTrigger,
-} from '@/components/m3e/fab-menu'
+} from '@/components/expressiveness/fab-menu'
 import { Icon } from "whatever-expressive-core"
-import { Label } from '@/components/m3e/label'
-import { LoadingIndicator } from '@/components/m3e/loading-indicator'
-import { NavigationBar, NavigationBarItem } from '@/components/m3e/navigation'
-import { Progress, ProgressLabel, ProgressValue } from '@/components/m3e/progress'
-import { RadioGroup, RadioGroupItem } from '@/components/m3e/radio-group'
+import { Label } from '@/components/expressiveness/label'
+import { LoadingIndicator } from '@/components/expressiveness/loading-indicator'
+import { NavigationBar, NavigationBarItem } from '@/components/expressiveness/navigation'
+import { Progress, ProgressLabel, ProgressValue } from '@/components/expressiveness/progress'
+import { RadioGroup, RadioGroupItem } from '@/components/expressiveness/radio-group'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/m3e/select'
-import { Slider } from '@/components/m3e/slider'
-import { toast } from '@/components/m3e/sonner'
-import { SplitButton } from '@/components/m3e/split-button'
-import { Switch } from '@/components/m3e/switch'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/m3e/tabs'
-import { TextField } from '@/components/m3e/text-field'
-import { FloatingToolbar } from '@/components/m3e/toolbar'
-import { Toggle } from '@/components/m3e/toggle'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/m3e/tooltip'
+} from '@/components/expressiveness/select'
+import { Slider } from '@/components/expressiveness/slider'
+import { toast } from '@/components/expressiveness/sonner'
+import { SplitButton } from '@/components/expressiveness/split-button'
+import { Switch } from '@/components/expressiveness/switch'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/expressiveness/tabs'
+import { TextField } from '@/components/expressiveness/text-field'
+import { FloatingToolbar } from '@/components/expressiveness/toolbar'
+import { Toggle } from '@/components/expressiveness/toggle'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/expressiveness/tooltip'
 
 import { Demo, Row } from './demo'
 import { VariantDemos } from './variant-demos'

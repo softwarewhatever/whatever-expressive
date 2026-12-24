@@ -6,7 +6,7 @@ import { cn } from "whatever-expressive-core"
 
 /*
  * Compact M3 label (chip-shaped). For notification counts see
- * `NotificationBadge`, for interactive chips see `Chip` (components/m3e).
+ * `NotificationBadge`, for interactive chips see `Chip` (components/expressiveness).
  */
 const badgeVariants = cva(
   "group/badge inline-flex h-6 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-sm border border-transparent px-2 text-label-medium whitespace-nowrap focus-ring transition-shape has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-error [&>svg]:pointer-events-none [&>svg]:size-4!",

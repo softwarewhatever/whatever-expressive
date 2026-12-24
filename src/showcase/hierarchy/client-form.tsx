@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { Checkbox } from '@/components/m3e/checkbox'
-import { FilterChip } from '@/components/m3e/chip'
+import { Checkbox } from '@/components/expressiveness/checkbox'
+import { FilterChip } from '@/components/expressiveness/chip'
 import {
   Dialog,
   DialogClose,
@@ -11,15 +11,15 @@ import {
   DialogHeader,
   DialogIcon,
   DialogTitle,
-} from '@/components/m3e/dialog'
+} from '@/components/expressiveness/dialog'
 import { Icon } from "whatever-expressive-core"
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@/components/m3e/item'
-import { LoadingIndicator } from '@/components/m3e/loading-indicator'
-import { Progress } from '@/components/m3e/progress'
-import { ScrollField } from '@/components/m3e/scroll-field'
-import { Shape } from '@/components/m3e/shape'
-import { TextField } from '@/components/m3e/text-field'
-import { Button } from "@/components/m3e/button"
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@/components/expressiveness/item'
+import { LoadingIndicator } from '@/components/expressiveness/loading-indicator'
+import { Progress } from '@/components/expressiveness/progress'
+import { ScrollField } from '@/components/expressiveness/scroll-field'
+import { Shape } from '@/components/expressiveness/shape'
+import { TextField } from '@/components/expressiveness/text-field'
+import { Button } from "@/components/expressiveness/button"
 import { Surface } from "whatever-expressive-core"
 import { cn } from "whatever-expressive-core"
 

@@ -1,4 +1,4 @@
-// Builds a shadcn-compatible static registry from src/components/m3e/*.tsx.
+// Builds a shadcn-compatible static registry from src/components/expressiveness/*.tsx.
 // Emits public/r/registry.json, public/r/core.json, and public/r/<name>.json.
 //
 // Usage:
@@ -16,7 +16,9 @@ const rawBaseUrl =
   ''
 const BASE_URL = rawBaseUrl.replace(/\/+$/, '')
 
-const SRC_DIR = 'src/components/m3e'
+const SRC_DIR = 'src/components/expressiveness'
+// Where files land in a consumer project; kept apart from shadcn's own components/ui.
+const INSTALL_DIR = 'components/expressiveness'
 const OUT_DIR = 'public/r'
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
 const allDeps = { ...pkg.dependencies, ...pkg.devDependencies }
@@ -100,8 +102,9 @@ for (const file of files) {
     registryDependencies: [...registryDeps].toSorted(),
     files: [
       {
-        path: `components/ui/${file}`,
+        path: `${INSTALL_DIR}/${file}`,
         type: 'registry:ui',
+        target: `${INSTALL_DIR}/${file}`,
         content,
       },
     ],
@@ -113,7 +116,13 @@ for (const file of files) {
     type: 'registry:ui',
     dependencies: item.dependencies,
     registryDependencies: item.registryDependencies,
-    files: [{ path: `components/ui/${file}`, type: 'registry:ui' }],
+    files: [
+      {
+        path: `${INSTALL_DIR}/${file}`,
+        type: 'registry:ui',
+        target: `${INSTALL_DIR}/${file}`,
+      },
+    ],
   })
 }
 

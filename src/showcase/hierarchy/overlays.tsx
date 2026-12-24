@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { FilterChip } from '@/components/m3e/chip'
+import { FilterChip } from '@/components/expressiveness/chip'
 import {
   Dialog,
   DialogClose,
@@ -10,7 +10,7 @@ import {
   DialogHeader,
   DialogIcon,
   DialogTitle,
-} from '@/components/m3e/dialog'
+} from '@/components/expressiveness/dialog'
 import { Icon } from "whatever-expressive-core"
 import {
   Sheet,
@@ -20,9 +20,9 @@ import {
   SheetFooter,
   SheetHeader,
   SheetTitle,
-} from '@/components/m3e/sheet'
-import { TextField } from '@/components/m3e/text-field'
-import { Button } from "@/components/m3e/button"
+} from '@/components/expressiveness/sheet'
+import { TextField } from '@/components/expressiveness/text-field'
+import { Button } from "@/components/expressiveness/button"
 import { Surface } from "whatever-expressive-core"
 
 import { euro, SERVICES, STAFF, type Appointment, type Booking, type Client } from './data'

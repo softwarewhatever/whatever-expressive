@@ -1,4 +1,4 @@
-import type { ShapeName } from '@/components/m3e/shape'
+import type { ShapeName } from '@/components/expressiveness/shape'
 
 export const STATUS = {
   confirmed: { label: 'Confirmada', icon: 'check_circle', color: 'text-primary' },

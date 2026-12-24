@@ -1,25 +1,25 @@
 import { useState } from 'react'
 
-import { Chip } from '@/components/m3e/chip'
-import { CircularProgress } from '@/components/m3e/circular-progress'
+import { Chip } from '@/components/expressiveness/chip'
+import { CircularProgress } from '@/components/expressiveness/circular-progress'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/m3e/dropdown-menu'
-import { CarouselSlide, ExpressiveCarousel } from '@/components/m3e/expressive-carousel'
+} from '@/components/expressiveness/dropdown-menu'
+import { CarouselSlide, ExpressiveCarousel } from '@/components/expressiveness/expressive-carousel'
 import { Icon } from "whatever-expressive-core"
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@/components/m3e/item'
-import { LoadingIndicator } from '@/components/m3e/loading-indicator'
-import { Progress, ProgressLabel, ProgressValue } from '@/components/m3e/progress'
-import { Shape, type ShapeName } from '@/components/m3e/shape'
-import { toast } from '@/components/m3e/sonner'
-import { SplitButton } from '@/components/m3e/split-button'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/m3e/tabs'
-import { TextField } from '@/components/m3e/text-field'
-import { Button } from "@/components/m3e/button"
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@/components/expressiveness/item'
+import { LoadingIndicator } from '@/components/expressiveness/loading-indicator'
+import { Progress, ProgressLabel, ProgressValue } from '@/components/expressiveness/progress'
+import { Shape, type ShapeName } from '@/components/expressiveness/shape'
+import { toast } from '@/components/expressiveness/sonner'
+import { SplitButton } from '@/components/expressiveness/split-button'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/expressiveness/tabs'
+import { TextField } from '@/components/expressiveness/text-field'
+import { Button } from "@/components/expressiveness/button"
 import { Surface, surfaceClass } from "whatever-expressive-core"
 import { cn } from "whatever-expressive-core"
 

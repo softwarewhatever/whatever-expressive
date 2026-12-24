@@ -1,12 +1,12 @@
 import type * as React from 'react'
 
-import { M3Button as BaseButton } from "@/components/m3e/button"
-import { NotificationBadge } from '@/components/m3e/badge'
-import { ButtonGroup } from '@/components/m3e/button-group'
+import { M3Button as BaseButton } from "@/components/expressiveness/button"
+import { NotificationBadge } from '@/components/expressiveness/badge'
+import { ButtonGroup } from '@/components/expressiveness/button-group'
 import { Icon } from "whatever-expressive-core"
-import { NavigationBar, NavigationBarItem, NavigationRail, NavigationRailItem } from '@/components/m3e/navigation'
-import { toast } from '@/components/m3e/sonner'
-import { Button } from "@/components/m3e/button"
+import { NavigationBar, NavigationBarItem, NavigationRail, NavigationRailItem } from '@/components/expressiveness/navigation'
+import { toast } from '@/components/expressiveness/sonner'
+import { Button } from "@/components/expressiveness/button"
 import { Surface, surfaceClass } from "whatever-expressive-core"
 import { cn } from "whatever-expressive-core"
 

@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react'
 
-import { FilterChip } from '@/components/m3e/chip'
-import { toast } from '@/components/m3e/sonner'
+import { FilterChip } from '@/components/expressiveness/chip'
+import { toast } from '@/components/expressiveness/sonner'
 import { useColorMode } from "whatever-expressive-core"
-import { Button } from "@/components/m3e/button"
+import { Button } from "@/components/expressiveness/button"
 import { Surface } from "whatever-expressive-core"
 import { cn } from "whatever-expressive-core"
 import { seedPresets, testSeeds } from "../seeds"

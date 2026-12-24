@@ -1,6 +1,6 @@
-import { CardContent } from "@/components/m3e/card"
-import { Progress } from '@/components/m3e/progress'
-import { Card } from "@/components/m3e/card"
+import { CardContent } from "@/components/expressiveness/card"
+import { Progress } from '@/components/expressiveness/progress'
+import { Card } from "@/components/expressiveness/card"
 import { cn } from "whatever-expressive-core"
 
 import { euro, total, type Appointment } from './data'

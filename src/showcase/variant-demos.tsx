@@ -1,9 +1,9 @@
 import { useState } from 'react'
 
-import { AppBar, SearchAppBar } from '@/components/m3e/app-bar'
-import { M3Button as Button } from "@/components/m3e/button"
-import { Checkbox } from '@/components/m3e/checkbox'
-import { DatePicker, DatePickerModal } from '@/components/m3e/date-picker'
+import { AppBar, SearchAppBar } from '@/components/expressiveness/app-bar'
+import { M3Button as Button } from "@/components/expressiveness/button"
+import { Checkbox } from '@/components/expressiveness/checkbox'
+import { DatePicker, DatePickerModal } from '@/components/expressiveness/date-picker'
 import {
   Drawer,
   DrawerContent,
@@ -11,7 +11,7 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from '@/components/m3e/drawer'
+} from '@/components/expressiveness/drawer'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -23,10 +23,10 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from '@/components/m3e/dropdown-menu'
-import { CarouselSlide, ExpressiveCarousel } from '@/components/m3e/expressive-carousel'
-import { Fab } from '@/components/m3e/fab'
-import { FabMenu, FabMenuContent, FabMenuItem, FabMenuTrigger } from '@/components/m3e/fab-menu'
+} from '@/components/expressiveness/dropdown-menu'
+import { CarouselSlide, ExpressiveCarousel } from '@/components/expressiveness/expressive-carousel'
+import { Fab } from '@/components/expressiveness/fab'
+import { FabMenu, FabMenuContent, FabMenuItem, FabMenuTrigger } from '@/components/expressiveness/fab-menu'
 import { Icon } from "whatever-expressive-core"
 import {
   Item,
@@ -36,21 +36,21 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
-} from '@/components/m3e/item'
-import { ScrollField } from '@/components/m3e/scroll-field'
-import { SearchResult, SearchResultGroup, SearchView } from "@/components/m3e/search"
-import { Separator } from '@/components/m3e/separator'
-import { SideSheet, SideSheetContent, SideSheetHeader } from '@/components/m3e/side-sheet'
-import { Slider } from '@/components/m3e/slider'
-import { TimePicker } from '@/components/m3e/time-picker'
-import { Toggle } from '@/components/m3e/toggle'
-import { DockedToolbar, FloatingToolbar } from '@/components/m3e/toolbar'
+} from '@/components/expressiveness/item'
+import { ScrollField } from '@/components/expressiveness/scroll-field'
+import { SearchResult, SearchResultGroup, SearchView } from "@/components/expressiveness/search"
+import { Separator } from '@/components/expressiveness/separator'
+import { SideSheet, SideSheetContent, SideSheetHeader } from '@/components/expressiveness/side-sheet'
+import { Slider } from '@/components/expressiveness/slider'
+import { TimePicker } from '@/components/expressiveness/time-picker'
+import { Toggle } from '@/components/expressiveness/toggle'
+import { DockedToolbar, FloatingToolbar } from '@/components/expressiveness/toolbar'
 import {
   RichTooltip,
   RichTooltipClose,
   RichTooltipContent,
   RichTooltipTrigger,
-} from '@/components/m3e/tooltip'
+} from '@/components/expressiveness/tooltip'
 
 import { Demo, Row } from './demo'
 

@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
-import { AppBar, useScrolled } from '@/components/m3e/app-bar'
-import { Card } from '@/components/m3e/card'
+import { AppBar, useScrolled } from '@/components/expressiveness/app-bar'
+import { Card } from '@/components/expressiveness/card'
 import { AdaptiveDemo } from '@/showcase/adaptive'
 import { Choice } from '@/showcase/choice'
 import { Demos } from '@/showcase/demos'

@@ -1,7 +1,7 @@
 import type * as React from 'react'
 
-import { Avatar, AvatarFallback } from '@/components/m3e/avatar'
-import { FilterChip } from '@/components/m3e/chip'
+import { Avatar, AvatarFallback } from '@/components/expressiveness/avatar'
+import { FilterChip } from '@/components/expressiveness/chip'
 import { Icon } from "whatever-expressive-core"
 import { surfaceClass } from "whatever-expressive-core"
 import { cn } from "whatever-expressive-core"

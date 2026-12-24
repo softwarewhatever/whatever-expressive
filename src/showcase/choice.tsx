@@ -1,4 +1,4 @@
-import { ToggleGroup, ToggleGroupItem } from '@/components/m3e/toggle-group'
+import { ToggleGroup, ToggleGroupItem } from '@/components/expressiveness/toggle-group'
 
 /** Connected button group where exactly one option is always selected */
 export function Choice<T extends string>({

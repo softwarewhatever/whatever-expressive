@@ -2,9 +2,9 @@ import { Radio } from '@base-ui/react/radio'
 import { RadioGroup } from '@base-ui/react/radio-group'
 
 import { Icon } from "whatever-expressive-core"
-import { Shape, type ShapeName } from '@/components/m3e/shape'
-import { Slider } from '@/components/m3e/slider'
-import { Button } from "@/components/m3e/button"
+import { Shape, type ShapeName } from '@/components/expressiveness/shape'
+import { Slider } from '@/components/expressiveness/slider'
+import { Button } from "@/components/expressiveness/button"
 import { Surface } from "whatever-expressive-core"
 import { cn } from "whatever-expressive-core"
 
