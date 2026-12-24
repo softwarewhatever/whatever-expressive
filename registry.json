@@ -12,7 +12,7 @@
         "whatever-expressive-core"
       ],
       "css": {
-        "@import \"whatever-expressive-core/styles.css\";": {}
+        "@import \"whatever-expressive-core/styles.css\"": {}
       }
     },
     {
@@ -46,6 +46,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -65,6 +66,7 @@
       ],
       "registryDependencies": [
         "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -83,6 +85,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -101,6 +104,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license",
         "softwarewhatever/whatever-expressive/search"
       ],
@@ -119,6 +123,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -137,6 +142,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -156,6 +162,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -174,6 +181,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -193,6 +201,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license",
         "softwarewhatever/whatever-expressive/separator"
       ],
@@ -213,6 +222,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -232,6 +242,7 @@
       ],
       "registryDependencies": [
         "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -250,6 +261,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -269,6 +281,7 @@
       ],
       "registryDependencies": [
         "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -287,6 +300,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -305,6 +319,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -324,6 +339,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -341,6 +357,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -358,6 +375,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -377,6 +395,7 @@
       ],
       "registryDependencies": [
         "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/input-group",
         "softwarewhatever/whatever-expressive/license"
       ],
@@ -396,6 +415,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/dialog",
         "softwarewhatever/whatever-expressive/input-group",
         "softwarewhatever/whatever-expressive/license"
@@ -416,6 +436,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -436,6 +457,7 @@
       "registryDependencies": [
         "softwarewhatever/whatever-expressive/button",
         "softwarewhatever/whatever-expressive/calendar",
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/dialog",
         "softwarewhatever/whatever-expressive/license",
         "softwarewhatever/whatever-expressive/popover",
@@ -459,6 +481,7 @@
       ],
       "registryDependencies": [
         "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -477,6 +500,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -495,6 +519,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -513,6 +538,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -530,6 +556,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -548,6 +575,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/fab",
         "softwarewhatever/whatever-expressive/license"
       ],
@@ -568,6 +596,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -586,6 +615,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/label",
         "softwarewhatever/whatever-expressive/license",
         "softwarewhatever/whatever-expressive/separator"
@@ -606,6 +636,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -625,6 +656,7 @@
       ],
       "registryDependencies": [
         "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/input",
         "softwarewhatever/whatever-expressive/license",
         "softwarewhatever/whatever-expressive/textarea"
@@ -645,6 +677,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -664,6 +697,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -683,6 +717,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license",
         "softwarewhatever/whatever-expressive/separator"
       ],
@@ -701,6 +736,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -718,6 +754,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -736,6 +773,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -754,6 +792,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/dropdown-menu",
         "softwarewhatever/whatever-expressive/license"
       ],
@@ -772,6 +811,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -791,6 +831,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -811,6 +852,7 @@
       ],
       "registryDependencies": [
         "softwarewhatever/whatever-expressive/badge",
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -829,6 +871,7 @@
       ],
       "registryDependencies": [
         "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -847,6 +890,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -865,6 +909,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -883,6 +928,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -901,6 +947,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -919,6 +966,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -936,6 +984,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -954,6 +1003,7 @@
       ],
       "registryDependencies": [
         "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -972,6 +1022,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -990,6 +1041,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -1007,6 +1059,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -1026,6 +1079,7 @@
       ],
       "registryDependencies": [
         "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -1044,6 +1098,7 @@
       ],
       "registryDependencies": [
         "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license",
         "softwarewhatever/whatever-expressive/scroll-area"
       ],
@@ -1065,6 +1120,7 @@
       ],
       "registryDependencies": [
         "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/input",
         "softwarewhatever/whatever-expressive/license",
         "softwarewhatever/whatever-expressive/separator",
@@ -1087,6 +1143,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -1105,6 +1162,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -1123,6 +1181,7 @@
       ],
       "registryDependencies": [
         "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -1140,6 +1199,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -1159,6 +1219,7 @@
       ],
       "registryDependencies": [
         "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -1177,6 +1238,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -1194,6 +1256,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -1213,6 +1276,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -1231,6 +1295,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -1249,6 +1314,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/input",
         "softwarewhatever/whatever-expressive/license"
       ],
@@ -1268,6 +1334,7 @@
       ],
       "registryDependencies": [
         "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license",
         "softwarewhatever/whatever-expressive/scroll-field"
       ],
@@ -1288,6 +1355,7 @@
       ],
       "registryDependencies": [
         "softwarewhatever/whatever-expressive/button",
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -1307,6 +1375,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license",
         "softwarewhatever/whatever-expressive/toggle"
       ],
@@ -1327,6 +1396,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -1345,6 +1415,7 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
@@ -1363,9 +1434,393 @@
         "whatever-expressive-core"
       ],
       "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
         "softwarewhatever/whatever-expressive/license"
       ],
       "files": [
+        {
+          "path": "src/components/expressiveness/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "all",
+      "type": "registry:ui",
+      "title": "All Whatever Expressive components",
+      "description": "All 72 components, with whatever-expressive-core.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cmdk",
+        "embla-carousel-react",
+        "input-otp",
+        "react-day-picker",
+        "react-resizable-panels",
+        "recharts",
+        "whatever-expressive-core"
+      ],
+      "registryDependencies": [
+        "softwarewhatever/whatever-expressive/core",
+        "softwarewhatever/whatever-expressive/license"
+      ],
+      "files": [
+        {
+          "path": "src/components/expressiveness/accordion.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/accordion.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/alert-dialog.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/alert.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/alert.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/app-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/app-bar.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/aspect-ratio.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/aspect-ratio.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/avatar.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/badge.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/breadcrumb.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/button-group.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/button-group.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/button.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/button.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/calendar.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/card.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/card.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/carousel.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/carousel.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/chart.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/chart.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/checkbox.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/chip.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/chip.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/circular-progress.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/circular-progress.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/collapsible.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/combobox.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/combobox.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/command.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/command.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/context-menu.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/date-picker.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/dialog.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/drawer.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/drawer.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/dropdown-menu.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/empty.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/empty.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/expressive-carousel.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/expressive-carousel.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/fab-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/fab-menu.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/fab.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/fab.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/field.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/field.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/hover-card.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/hover-card.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/input-group.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/input-group.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/input-otp.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/input-otp.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/input.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/input.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/item.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/item.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/kbd.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/kbd.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/label.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/label.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/loading-indicator.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/loading-indicator.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/menubar.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/menubar.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/native-select.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/native-select.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/navigation-menu.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/navigation.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/navigation.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/pagination.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/pagination.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/popover.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/progress.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/progress.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/radio-group.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/resizable.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/resizable.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/scroll-area.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/scroll-area.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/scroll-field.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/scroll-field.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/search.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/search.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/select.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/select.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/separator.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/separator.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/shape.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/shape.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/sheet.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/sheet.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/side-sheet.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/side-sheet.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/sidebar.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/sidebar.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/skeleton.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/slider.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/slider.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/sonner.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/sonner.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/spinner.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/spinner.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/split-button.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/split-button.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/switch.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/switch.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/table.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/table.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/tabs.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/text-field.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/text-field.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/textarea.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/textarea.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/time-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/time-picker.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/toast.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/toast.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/toggle-group.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/toggle.tsx"
+        },
+        {
+          "path": "src/components/expressiveness/toolbar.tsx",
+          "type": "registry:ui",
+          "target": "components/expressiveness/toolbar.tsx"
+        },
         {
           "path": "src/components/expressiveness/tooltip.tsx",
           "type": "registry:ui",

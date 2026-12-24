@@ -25,12 +25,32 @@ Deploy `dist/` to GitHub Pages, Vercel, or Cloudflare Pages.
 
 ## Installing in a Consumer Project
 
-### Option 1 — From GitHub
-
-No setup in `components.json` needed:
+### New project
 
 ```bash
-pnpm dlx shadcn@latest add softwarewhatever/whatever-expressive/core
+pnpm dlx shadcn@latest init -t vite -n my-app --defaults
+cd my-app
+pnpm dlx shadcn@latest add softwarewhatever/whatever-expressive/all
+```
+
+Then replace everything in `src/index.css` with the two imports below. shadcn's starter theme comes after ours and would override its fonts, background, and corner sizes:
+
+```css
+@import "tailwindcss";
+@import "whatever-expressive-core/styles.css";
+```
+
+Finally, replace the template's `<ThemeProvider>` in `src/main.tsx` with [`<ExpressivenessProvider>`](#provider).
+
+### Option 1 — From GitHub
+
+No setup in `components.json` needed. Every component also installs `whatever-expressive-core` and adds its CSS import:
+
+```bash
+# Everything
+pnpm dlx shadcn@latest add softwarewhatever/whatever-expressive/all
+
+# Or only what you need
 pnpm dlx shadcn@latest add softwarewhatever/whatever-expressive/button
 ```
 
@@ -45,14 +65,14 @@ pnpm dlx shadcn@latest add softwarewhatever/whatever-expressive/button
 ```
 
 ```bash
-npx shadcn add @whatever-expressive/core
+npx shadcn add @whatever-expressive/all
 npx shadcn add @whatever-expressive/button @whatever-expressive/card @whatever-expressive/dialog
 ```
 
 ### Option 3 — Direct URL
 
 ```bash
-npx shadcn add https://your-host.com/r/core.json
+npx shadcn add https://your-host.com/r/all.json
 npx shadcn add https://your-host.com/r/button.json
 ```
 
@@ -62,7 +82,9 @@ Components are installed to `components/expressiveness/`, so they never overwrit
 import { Button } from '@/components/expressiveness/button'
 ```
 
-Then wrap your app in `<ExpressivenessProvider>`:
+### Provider
+
+Wrap your app in `<ExpressivenessProvider>`:
 
 ```tsx
 import { ExpressivenessProvider } from 'whatever-expressive-core'
@@ -81,7 +103,7 @@ export function Root({ children }: { children: React.ReactNode }) {
 - `pnpm dev` — run the showcase locally.
 - `pnpm build` — type-check and build the showcase (`dist/`).
 - `pnpm lint` — run ESLint with `whatever-expressive-core/eslint`.
-- `pnpm registry:build` — generate `registry.json` (read by shadcn from GitHub; commit it after changing components), `public/r/registry.json`, `public/r/core.json`, `public/r/license.json`, and 72 component JSON files.
+- `pnpm registry:build` — generate `registry.json` (read by shadcn from GitHub; commit it after changing components), `public/r/registry.json`, `public/r/core.json`, `public/r/license.json`, `public/r/all.json`, and 72 component JSON files.
 
 ## Credits & License
 
