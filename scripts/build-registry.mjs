@@ -42,6 +42,8 @@ const formatRegistryDep = (name) =>
 // credit comment and pulls in the license texts. The comment sits after the
 // imports: `shadcn add` drops comments above the first statement of a file.
 const LICENSE_ITEM = 'license'
+// Every component needs core's package and CSS import
+const BASE_ITEMS = ['core', LICENSE_ITEM]
 const CREDIT = 'Derived from shadcn M3E, (c) 2026 Crysta1221, MIT'
 
 const files = readdirSync(SRC_DIR)
@@ -49,6 +51,9 @@ const files = readdirSync(SRC_DIR)
   .toSorted()
 
 const componentNames = new Set(files.map((f) => basename(f).replace(/\.tsx?$/, '')))
+for (const reserved of ['core', 'license', 'all']) {
+  if (componentNames.has(reserved)) throw new Error(`"${reserved}" is a reserved item name`)
+}
 
 rmSync(OUT_DIR, { recursive: true, force: true })
 mkdirSync(OUT_DIR, { recursive: true })
@@ -67,7 +72,8 @@ const coreItem = {
     'Installs whatever-expressive-core and adds its CSS entrypoint to your stylesheet.',
   dependencies: ['whatever-expressive-core'],
   css: {
-    '@import "whatever-expressive-core/styles.css";': {},
+    // No trailing semicolon: shadcn adds one
+    '@import "whatever-expressive-core/styles.css"': {},
   },
 }
 writeFileSync(join(OUT_DIR, 'core.json'), JSON.stringify(coreItem, null, 2) + '\n')
@@ -116,6 +122,7 @@ writeFileSync(
 items.push({ ...licenseItem, files: licenseFiles })
 githubItems.push({ ...licenseItem, files: licenseFiles })
 
+const allPackages = new Set()
 for (const file of files) {
   const name = basename(file).replace(/\.tsx?$/, '')
   const fullPath = join(SRC_DIR, file)
@@ -125,7 +132,7 @@ for (const file of files) {
   }
 
   const deps = new Set()
-  const registryDeps = new Set([LICENSE_ITEM])
+  const registryDeps = new Set(BASE_ITEMS)
 
   for (const m of content.matchAll(/(?:from|import)\s+["']([^"']+)["']/g)) {
     const spec = m[1]
@@ -145,6 +152,8 @@ for (const file of files) {
       deps.add(pkgName)
     }
   }
+
+  for (const dep of deps) allPackages.add(dep)
 
   const item = {
     $schema: 'https://ui.shadcn.com/schema/registry-item.json',
@@ -185,6 +194,43 @@ for (const file of files) {
   })
 }
 
+// One item holding every file, so `add .../all` fetches a single item
+const allItem = {
+  name: 'all',
+  type: 'registry:ui',
+  title: 'All Whatever Expressive components',
+  description: `All ${files.length} components, with whatever-expressive-core.`,
+  dependencies: [...allPackages].toSorted(),
+}
+const allFiles = files.map((file) => ({
+  path: `${INSTALL_DIR}/${file}`,
+  type: 'registry:ui',
+  target: `${INSTALL_DIR}/${file}`,
+}))
+const allRegistryDeps = BASE_ITEMS.map(formatRegistryDep)
+writeFileSync(
+  join(OUT_DIR, 'all.json'),
+  JSON.stringify(
+    {
+      $schema: 'https://ui.shadcn.com/schema/registry-item.json',
+      ...allItem,
+      registryDependencies: allRegistryDeps,
+      files: allFiles.map((file, i) => ({
+        ...file,
+        content: readFileSync(join(SRC_DIR, files[i]), 'utf8'),
+      })),
+    },
+    null,
+    2,
+  ) + '\n',
+)
+items.push({ ...allItem, registryDependencies: allRegistryDeps, files: allFiles })
+githubItems.push({
+  ...allItem,
+  registryDependencies: BASE_ITEMS.map((dep) => `${GITHUB_REPO}/${dep}`),
+  files: allFiles.map((file, i) => ({ ...file, path: join(SRC_DIR, files[i]) })),
+})
+
 const writeRegistry = (path, registryItems) => {
   const registry = {
     $schema: 'https://ui.shadcn.com/schema/registry.json',
@@ -198,6 +244,6 @@ const writeRegistry = (path, registryItems) => {
 writeRegistry(join(OUT_DIR, 'registry.json'), items)
 writeRegistry('registry.json', githubItems)
 console.log(
-  `built registry: ${files.length} UI components + core + license -> registry.json, ${OUT_DIR}/` +
+  `built registry: ${files.length} UI components + core + license + all -> registry.json, ${OUT_DIR}/` +
     (BASE_URL ? ` (baseUrl: ${BASE_URL})` : ' (namespace: @whatever-expressive/*)'),
 )
